@@ -1,0 +1,266 @@
+/* General Variables (Using your existing theme colors) */
+:root {
+    --primary-color: #4CAF50; /* Green (Main accent) */
+    --secondary-color: #2c3e50; /* Dark Slate Blue (Background) */
+    --text-color: #333; 
+    --light-text-color: #666; 
+    --card-background: #ffffff; 
+    --border-color: #e0e0e0; 
+    --shadow-heavy: 0 10px 30px rgba(0, 0, 0, 0.2);
+    --transition-duration: 0.3s;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    color: var(--text-color);
+    /* Create a sophisticated background with a subtle gradient */
+    background: linear-gradient(135deg, var(--secondary-color) 0%, #34495e 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* ------------------------------------------------------------------- */
+/* --- LOGIN CARD STYLES --- */
+/* ------------------------------------------------------------------- */
+
+.login-card {
+    background-color: var(--card-background);
+    padding: 40px;
+    border-radius: 12px;
+    box-shadow: var(--shadow-heavy);
+    width: 100%;
+    max-width: 420px;
+    transition: transform var(--transition-duration) ease-in-out;
+}
+
+.card-header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.card-header .logo-icon {
+    font-size: 3.5em;
+    color: var(--primary-color);
+    margin-bottom: 10px;
+}
+
+.card-header h1 {
+    font-size: 2em;
+    font-weight: 700;
+    color: var(--text-color);
+    margin-bottom: 5px;
+}
+
+.card-header p {
+    color: var(--light-text-color);
+    font-size: 1em;
+}
+
+/* ------------------------------------------------------------------- */
+/* --- FORM INPUT STYLES --- */
+/* ------------------------------------------------------------------- */
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 8px;
+    font-size: 0.95em;
+    color: var(--text-color);
+}
+
+.input-with-icon {
+    display: flex;
+    align-items: center;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 0 15px;
+    background-color: #f9f9f9;
+    transition: all var(--transition-duration);
+}
+
+.input-with-icon i {
+    color: var(--light-text-color);
+    margin-right: 10px;
+    font-size: 1.1em;
+    transition: color var(--transition-duration);
+}
+
+.input-with-icon input {
+    flex-grow: 1;
+    border: none;
+    padding: 12px 0;
+    font-size: 1em;
+    background-color: transparent;
+    outline: none;
+}
+
+/* Input Focus Effect */
+.input-with-icon:focus-within {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(76, 175, 80, 0.2); /* Soft glow */
+    background-color: var(--card-background);
+}
+
+.input-with-icon:focus-within i {
+    color: var(--primary-color);
+}
+
+/* ------------------------------------------------------------------- */
+/* --- ACTIONS AND LINKS --- */
+/* ------------------------------------------------------------------- */
+
+.form-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+    font-size: 0.9em;
+}
+
+.remember-me {
+    display: flex;
+    align-items: center;
+}
+
+.remember-me input[type="checkbox"] {
+    margin-right: 5px;
+    accent-color: var(--primary-color); /* Colors the checkbox icon */
+}
+
+.forgot-link {
+    color: var(--light-text-color);
+    transition: color var(--transition-duration);
+}
+
+.forgot-link:hover {
+    color: var(--primary-color);
+    text-decoration: underline;
+}
+
+/* ------------------------------------------------------------------- */
+/* --- BUTTONS (Primary) --- */
+/* ------------------------------------------------------------------- */
+
+.btn-primary {
+    width: 100%;
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    padding: 15px 0;
+    border-radius: 8px;
+    font-size: 1.1em;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color var(--transition-duration), transform 0.1s;
+}
+
+.btn-primary:hover {
+    background-color: #388E3C; /* Darker green */
+}
+
+.btn-primary i {
+    margin-right: 8px;
+}
+
+/* ------------------------------------------------------------------- */
+/* --- SOCIAL LOGIN STYLES --- */
+/* ------------------------------------------------------------------- */
+
+.social-login-divider {
+    text-align: center;
+    margin: 30px 0;
+    position: relative;
+    color: var(--light-text-color);
+    font-size: 0.9em;
+}
+
+.social-login-divider span {
+    background-color: var(--card-background);
+    padding: 0 15px;
+    z-index: 10;
+    position: relative;
+}
+
+.social-login-divider::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background-color: var(--border-color);
+    transform: translateY(-50%);
+}
+
+.social-login {
+    display: flex;
+    gap: 15px;
+}
+
+.btn-social {
+    flex: 1;
+    padding: 12px;
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+    font-size: 0.95em;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color var(--transition-duration);
+}
+
+.btn-social i {
+    margin-right: 5px;
+}
+
+.btn-google {
+    background-color: white;
+    color: #DB4437; /* Google Red */
+}
+
+.btn-facebook {
+    background-color: #1877F2; /* Facebook Blue */
+    color: white;
+    border-color: #1877F2;
+}
+
+.btn-google:hover {
+    background-color: #f0f0f0;
+}
+
+.btn-facebook:hover {
+    background-color: #156CC8;
+}
+
+/* ------------------------------------------------------------------- */
+/* --- RESPONSIVENESS --- */
+/* ------------------------------------------------------------------- */
+
+@media (max-width: 500px) {
+    .login-card {
+        margin: 20px;
+        padding: 30px 20px;
+    }
+
+    .social-login {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .form-actions {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+}

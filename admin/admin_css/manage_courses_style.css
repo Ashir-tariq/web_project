@@ -1,0 +1,1079 @@
+/* General Body and Font Styles */
+body {
+    font-family: 'Poppins', sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #f4f7f6; /* Light gray background */
+    color: #333;
+    line-height: 1.6;
+}
+
+/* Dashboard Container Layout */
+.dashboard-container {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* Sidebar Styles */
+.sidebar {
+    width: 250px;
+    background-color: #2c3e50; /* Dark blue-gray */
+    color: #ecf0f1; /* Light text */
+    padding: 20px 0;
+    box-shadow: 2px 0 5px rgba(0, 0, 0, 0.1);
+    display: flex;
+    flex-direction: column;
+    position: sticky;
+    top: 0;
+    height: 100vh; /* Make sidebar sticky and full height */
+    overflow-y: auto; /* Enable scrolling if content overflows */
+}
+
+.sidebar-header {
+    text-align: center;
+    margin-bottom: 30px;
+    padding: 0 20px;
+}
+
+.sidebar-header .logo {
+    font-size: 24px;
+    font-weight: 700;
+    color: #4CAF50; /* Green highlight */
+}
+
+.sidebar-header .logo i {
+    margin-right: 10px;
+}
+
+.sidebar-nav ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.sidebar-nav ul li {
+    margin-bottom: 5px;
+}
+
+.sidebar-nav ul li a {
+    display: flex;
+    align-items: center;
+    padding: 12px 20px;
+    color: #ecf0f1;
+    text-decoration: none;
+    transition: background-color 0.3s ease, color 0.3s ease;
+    border-left: 5px solid transparent; /* For active indicator */
+}
+
+.sidebar-nav ul li a i {
+    margin-right: 15px;
+    font-size: 18px;
+}
+
+.sidebar-nav ul li a:hover,
+.sidebar-nav ul li.active a {
+    background-color: #34495e; /* Slightly lighter dark blue-gray */
+    color: #4CAF50; /* Green highlight on hover/active */
+    border-left-color: #4CAF50;
+}
+
+.sidebar-nav .logout-link {
+    margin-top: 30px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    padding-top: 15px;
+    color: #e74c3c; /* Red for logout */
+}
+
+.sidebar-nav .logout-link:hover {
+    background-color: #e74c3c;
+    color: #fff;
+    border-left-color: #e74c3c;
+}
+
+/* Main Content Area */
+.main-content {
+    flex-grow: 1;
+    padding: 30px;
+    background-color: #f4f7f6;
+}
+
+/* Main Header */
+.main-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    background-color: #fff;
+    padding: 20px 30px;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+}
+
+.main-header .page-title {
+    font-size: 28px;
+    margin: 0;
+    color: #2c3e50;
+    font-weight: 600;
+}
+
+.user-profile {
+    display: flex;
+    align-items: center;
+}
+
+.user-profile span {
+    margin-right: 15px;
+    font-weight: 500;
+    color: #555;
+}
+
+.user-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid #4CAF50;
+}
+
+/* Card Styles (General) */
+.card {
+    background-color: #fff;
+    padding: 25px 30px;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+    margin-bottom: 30px;
+}
+
+.card h2 {
+    font-size: 22px;
+    margin-top: 0;
+    margin-bottom: 20px;
+    color: #2c3e50;
+    font-weight: 600;
+}
+
+/* Message Styles */
+.success-message, .error-message {
+    padding: 15px 20px;
+    margin-bottom: 20px;
+    border-radius: 5px;
+    font-weight: 500;
+}
+
+.success-message {
+    background-color: #d4edda;
+    color: #155724;
+    border: 1px solid #c3e6cb;
+}
+
+.error-message {
+    background-color: #f8d7da;
+    color: #721c24;
+    border: 1px solid #f5c6cb;
+}
+
+/* Top Actions Card (Search & Filter & Add Button) */
+.top-actions-card {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.course-search-filter {
+    display: flex;
+    flex-wrap: wrap; /* Allow wrapping on smaller screens */
+    gap: 15px;
+    align-items: center;
+}
+
+.search-box {
+    position: relative;
+    flex-grow: 1; /* Allows search box to take more space */
+    min-width: 200px;
+    margin-right:50px ;
+}
+
+.search-box input {
+    width: 100%;
+    padding: 10px 15px 10px 40px; /* Left padding for icon */
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    font-size: 15px;
+    outline: none;
+    transition: border-color 0.3s ease;
+}
+
+.search-box input:focus {
+    border-color: #4CAF50;
+}
+
+.search-box i {
+    position: absolute;
+    left: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #999;
+}
+
+.filter-select {
+    padding: 10px 15px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    background-color: #fff;
+    font-size: 15px;
+    cursor: pointer;
+    outline: none;
+    transition: border-color 0.3s ease;
+}
+
+.filter-select:focus {
+    border-color: #4CAF50;
+}
+
+/* General Button Styles - Shared across site */
+.btn {
+    padding: 10px 20px;
+    border-radius: 5px;
+    text-decoration: none;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    white-space: nowrap; /* Prevent text wrapping */
+    border: none; /* Default to no border, define for specific buttons */
+}
+
+.btn i {
+    margin-right: 8px;
+}
+
+.btn-add-primary {
+    background-color: #4CAF50; /* Green */
+    color: #fff;
+    border: none;
+}
+
+.btn-add-primary:hover {
+    background-color: #45a049;
+}
+
+
+/* Data Table Styles */
+.table-responsive {
+    overflow-x: auto; /* Enable horizontal scrolling for small screens */
+}
+
+.courses-table table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+.courses-table th, .courses-table td {
+    padding: 12px 15px;
+    text-align: left;
+    border-bottom: 1px solid #eee;
+}
+
+.courses-table th {
+    background-color: #f8f8f8;
+    color: #555;
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 14px;
+}
+
+.courses-table td {
+    background-color: #fff;
+    vertical-align: middle;
+}
+
+.courses-table tbody tr:hover {
+    background-color: #fdfdfd;
+}
+
+.course-image-cell {
+    width: 80px; /* Fixed width for image column */
+}
+
+.course-thumbnail {
+    width: 60px;
+    height: 40px;
+    object-fit: cover;
+    border-radius: 4px;
+    border: 1px solid #eee;
+}
+
+.course-short-desc {
+    display: block;
+    font-size: 13px;
+    color: #777;
+    margin-top: 4px;
+}
+
+.text-success {
+    color: #28a745; /* Bootstrap green */
+    font-weight: 600;
+}
+
+/* Status Badges (Example for `manage_courses.php`) */
+.status-approved, .status-pending, .status-draft {
+    padding: 5px 10px;
+    border-radius: 4px;
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.status-approved {
+    background-color: #e6ffed;
+    color: #28a745;
+}
+
+.status-pending {
+    background-color: #fff3cd;
+    color: #ffc107;
+}
+
+.status-draft {
+    background-color: #e0e0e0;
+    color: #6c757d;
+}
+
+/* Action Buttons in Table */
+.action-buttons-cell {
+    white-space: nowrap; /* Prevent buttons from wrapping */
+}
+
+.btn-action {
+    background-color: #f0f2f5;
+    color: #555;
+    border: 1px solid #ddd;
+    padding: 7px 12px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 13px;
+    margin-right: 5px;
+    transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    text-decoration: none; /* For <a> tags acting as buttons */
+}
+
+.btn-action i {
+    margin-right: 5px;
+}
+
+.btn-action.details:hover {
+    background-color: #007bff; /* Blue */
+    border-color: #007bff;
+    color: #fff;
+}
+
+.btn-action.edit:hover {
+    background-color: #ffc107; /* Yellow */
+    border-color: #ffc107;
+    color: #fff;
+}
+
+.btn-action.remove:hover {
+    background-color: #dc3545; /* Red */
+    border-color: #dc3545;
+    color: #fff;
+}
+
+/* Modal Overlay Styles */
+.modal-overlay {
+    display: none; /* Hidden by default */
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.6);
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.modal-overlay.active {
+    display: flex; /* Show when active */
+    opacity: 1;
+    visibility: visible;
+}
+
+.modal-content {
+    background-color: #fff;
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+    width: 90%;
+    max-width: 600px;
+    position: relative;
+    max-height: 90vh;
+    overflow-y: auto;
+    transform: translateY(-20px);
+    transition: transform 0.3s ease;
+}
+
+.modal-overlay.active .modal-content {
+    transform: translateY(0);
+}
+
+.modal-close-btn {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    background: none;
+    border: none;
+    font-size: 24px;
+    color: #999;
+    cursor: pointer;
+    transition: color 0.3s ease;
+}
+
+.modal-close-btn:hover {
+    color: #333;
+}
+
+.modal-content h3 {
+    margin-top: 0;
+    margin-bottom: 25px;
+    font-size: 24px;
+    color: #2c3e50;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 15px;
+}
+
+.modal-body {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.course-detail-item {
+    display: flex;
+    align-items: baseline;
+    font-size: 16px;
+}
+
+.course-detail-item strong {
+    min-width: 100px; /* Align labels */
+    color: #555;
+    margin-right: 10px;
+}
+
+.course-thumbnail-preview {
+    max-width: 100%;
+    height: auto;
+    border-radius: 8px;
+    margin-top: 20px;
+    border: 1px solid #eee;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+}
+
+.course-description {
+    margin-top: 20px;
+    border-top: 1px solid #eee;
+    padding-top: 15px;
+}
+
+.course-description p {
+    margin-top: 10px;
+    color: #666;
+    text-align: justify;
+}
+
+/* --- FORM CARD SPECIFIC STYLES --- */
+/* These styles are integrated to match your screenshot for add_course.php and edit_course.php */
+.form-card {
+    max-width: 700px; /* Adjusted max-width for better form layout */
+    margin: 30px auto; /* Center the form card */
+    padding: 30px;
+}
+
+.form-card h2 {
+    font-size: 24px; /* Larger heading for form */
+    margin-bottom: 25px;
+    color: #2c3e50;
+    border-bottom: 1px solid #eee; /* Separator under heading */
+    padding-bottom: 15px;
+}
+
+.form-group {
+    margin-bottom: 25px; /* Increased spacing between form groups */
+    display: flex; /* Use flex for label and input alignment */
+    align-items: center; /* Vertically align items */
+}
+
+.form-group label {
+    flex: 0 0 150px; /* Fixed width for labels */
+    margin-right: 20px;
+    font-weight: 600;
+    color: #333;
+    font-size: 15px;
+    text-align: right; /* Align labels to the right */
+}
+
+.form-group input[type="text"],
+.form-group input[type="number"],
+.form-group textarea,
+.form-group select {
+    flex: 1; /* Allow input fields to take remaining space */
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    font-size: 15px;
+    box-sizing: border-box; 
+    transition: border-color 0.3s ease;
+}
+
+.form-group textarea {
+    min-height: 100px; /* Adjusted min-height for textarea */
+    resize: vertical;
+}
+
+.form-group input:focus,
+.form-group textarea:focus,
+.form-group select:focus {
+    border-color: #4CAF50;
+    outline: none;
+}
+
+/* File input specific styling */
+.form-group input[type="file"] {
+    flex: 1;
+    display: flex; /* For alignment of default file input elements */
+    align-items: center;
+    padding: 0; /* Remove default padding as it affects file input appearance */
+    border: none; /* Remove border for default file input */
+}
+
+/* If you want to custom style the file upload button (uncomment this if needed) */
+/* .form-group input[type="file"]::-webkit-file-upload-button,
+.form-group input[type="file"]::file-selector-button {
+    background-color: #007bff;
+    color: white;
+    padding: 10px 15px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    margin-right: 10px;
+    transition: background-color 0.3s ease;
+}
+
+.form-group input[type="file"]::-webkit-file-upload-button:hover,
+.form-group input[type="file"]::file-selector-button:hover {
+    background-color: #0056b3;
+} */
+
+
+.form-actions {
+    margin-top: 30px;
+    display: flex;
+    justify-content: flex-end; /* Align buttons to the right */
+    gap: 15px;
+    padding-right: 10px; /* Adjust if needed to align with inputs visually */
+}
+
+/* Buttons for forms */
+.btn-cancel {
+    background-color: #6c757d; /* Gray */
+    color: #fff;
+    border: none;
+    padding: 10px 25px; /* Slightly larger padding for form buttons */
+}
+
+.btn-cancel:hover {
+    background-color: #5a6268;
+}
+
+.btn-submit {
+    background-color: #4CAF50; /* Green */
+    color: #fff;
+    border: none;
+    padding: 10px 25px; /* Slightly larger padding for form buttons */
+}
+
+.btn-submit:hover {
+    background-color: #45a049;
+}
+
+.current-thumbnail-preview {
+    margin-top: 15px;
+    padding: 10px;
+    border: 1px dashed #ccc;
+    border-radius: 5px;
+    display: inline-block;
+}
+
+.current-thumbnail-preview p {
+    margin: 0 0 10px 0;
+    font-weight: 500;
+    color: #555;
+}
+
+.current-thumbnail-preview img {
+    max-width: 150px;
+    height: auto;
+    border-radius: 5px;
+    border: 1px solid #eee;
+}
+
+
+/* Responsive Design */
+@media (max-width: 992px) {
+    .sidebar {
+        width: 200px;
+        padding: 15px 0;
+    }
+
+    .sidebar-header .logo {
+        font-size: 20px;
+    }
+
+    .sidebar-nav ul li a {
+        padding: 10px 15px;
+    }
+
+    .sidebar-nav ul li a i {
+        margin-right: 10px;
+        font-size: 16px;
+    }
+
+    .main-content {
+        padding: 20px;
+    }
+
+    .main-header {
+        padding: 15px 20px;
+        margin-bottom: 20px;
+    }
+
+    .main-header .page-title {
+        font-size: 24px;
+    }
+
+    .card {
+        padding: 20px 25px;
+        margin-bottom: 20px;
+    }
+
+    .card h2 {
+        font-size: 20px;
+        margin-bottom: 15px;
+    }
+
+    .course-search-filter {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .search-box,
+    .filter-select,
+    .btn-add-primary {
+        width: 100%; /* Make search, filter, and add button full width */
+        min-width: unset;
+    }
+
+    /* Responsive for Forms on larger tablets */
+    .form-group label {
+        flex: 0 0 120px; /* Reduce label width */
+        margin-right: 15px;
+        font-size: 14px;
+    }
+
+    .form-group input, .form-group textarea, .form-group select {
+        padding: 10px;
+        font-size: 14px;
+    }
+
+    .form-card {
+        padding: 25px;
+        max-width: 90%; /* Allow form to take more width on smaller screens */
+    }
+
+    .form-card h2 {
+        font-size: 22px;
+    }
+}
+
+@media (max-width: 768px) {
+    .dashboard-container {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        height: auto;
+        position: static; /* No longer sticky */
+        padding: 15px 0;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    }
+
+    .sidebar-header {
+        margin-bottom: 15px;
+    }
+
+    .sidebar-nav ul {
+        display: flex; /* Horizontal scrollable nav for smaller screens */
+        overflow-x: auto;
+        padding-bottom: 10px; /* Space for scrollbar */
+    }
+
+    .sidebar-nav ul li {
+        flex-shrink: 0; /* Prevent list items from shrinking */
+        margin-right: 10px; /* Space between items */
+    }
+    
+    .sidebar-nav ul li:last-child {
+        margin-right: 0;
+    }
+
+    .sidebar-nav ul li a {
+        white-space: nowrap; /* Keep text on one line */
+        padding: 8px 12px;
+        border-left: none; /* Remove left border */
+        border-bottom: 3px solid transparent; /* Use bottom border for active indicator */
+    }
+
+    .sidebar-nav ul li.active a {
+        border-left-color: transparent;
+        border-bottom-color: #4CAF50;
+    }
+
+    .sidebar-nav ul li a:hover {
+        border-bottom-color: #4CAF50;
+        border-left-color: transparent; /* Ensure no left border on hover */
+    }
+
+    .logout-link {
+        margin-top: 0; /* Adjust for horizontal layout */
+        border-top: none;
+        padding-top: 0;
+        justify-content: center; /* Center the logout link when horizontal */
+    }
+    .logout-link:hover {
+        border-bottom-color: #e74c3c; /* Red border for logout */
+        border-left-color: transparent;
+    }
+
+
+    .main-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .main-header .page-title {
+        margin-bottom: 10px;
+    }
+
+    .user-profile {
+        width: 100%;
+        justify-content: flex-end;
+    }
+
+    .courses-table th, .courses-table td {
+        padding: 10px 8px; /* Reduce padding for smaller screens */
+        font-size: 13px;
+    }
+    
+    /* Make table cells stack for very small screens if necessary, or ensure responsiveness with overflow-x */
+    .courses-table table, .courses-table thead, .courses-table tbody, .courses-table th, .courses-table td, .courses-table tr { 
+        display: block; 
+    }
+    
+    .courses-table thead tr { 
+        position: absolute;
+        top: -9999px;
+        left: -9999px;
+    }
+    
+    .courses-table tr { 
+        border: 1px solid #eee;
+        margin-bottom: 15px;
+        border-radius: 8px;
+    }
+    
+    .courses-table td { 
+        border: none;
+        border-bottom: 1px solid #eee; 
+        position: relative;
+        padding-left: 50%; 
+        text-align: right;
+    }
+    
+    .courses-table td:before { 
+        position: absolute;
+        top: 0;
+        left: 6px;
+        width: 45%; 
+        padding-right: 10px; 
+        white-space: nowrap;
+        text-align: left;
+        font-weight: 600;
+        color: #555;
+    }
+    
+    /* Label the data cells */
+    .courses-table td:nth-of-type(1):before { content: "Image"; }
+    .courses-table td:nth-of-type(2):before { content: "Title"; }
+    .courses-table td:nth-of-type(3):before { content: "Instructor"; }
+    .courses-table td:nth-of-type(4):before { content: "Category"; }
+    .courses-table td:nth-of-type(5):before { content: "Price"; }
+    .courses-table td:nth-of-type(6):before { content: "Status"; }
+    .courses-table td:nth-of-type(7):before { content: "Actions"; }
+
+    .action-buttons-cell {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: flex-end; /* Align actions to the right */
+        gap: 5px;
+        padding-top: 10px;
+        padding-bottom: 10px;
+    }
+    .btn-action {
+        flex-grow: 1; /* Allow buttons to expand */
+        text-align: center;
+        margin-right: 0;
+    }
+
+    /* Responsive for Forms on phones */
+    .form-group {
+        flex-direction: column; /* Stack label and input vertically */
+        align-items: flex-start; /* Align label to the left */
+        margin-bottom: 20px;
+    }
+
+    .form-group label {
+        text-align: left; /* Align label to left when stacked */
+        width: 100%; /* Label takes full width */
+        flex: unset;
+        margin-bottom: 8px; /* Space below label */
+        margin-right: 0;
+    }
+
+    .form-group input, .form-group textarea, .form-group select {
+        width: 100%; /* Input takes full width */
+        flex: unset;
+    }
+    
+    .form-group input[type="file"] {
+        padding: 10px; /* Add some padding back for file input in stacked layout */
+        border: 1px solid #ddd; /* Add border back for clarity */
+        border-radius: 5px;
+    }
+
+    .form-actions {
+        flex-direction: column; /* Stack buttons vertically */
+        align-items: stretch; /* Stretch buttons to full width */
+        gap: 10px;
+        padding-right: 0;
+    }
+
+    .btn-cancel, .btn-submit {
+        width: 100%; /* Full width buttons */
+    }
+
+    .form-card {
+        padding: 20px;
+    }
+
+    .form-card h2 {
+        font-size: 20px;
+        margin-bottom: 15px;
+        padding-bottom: 10px;
+    }
+}
+
+@media (max-width: 480px) {
+    /* Further adjustments for very small screens */
+    .form-group label {
+        font-size: 14px;
+    }
+    .form-group input, .form-group textarea, .form-group select {
+        font-size: 14px;
+    }
+}
+/* --- FORM CARD SPECIFIC STYLES --- */
+/* (This section already exists in the fully integrated CSS) */
+.form-card {
+    max-width: 700px; /* Adjust as per your preference */
+    margin: 30px auto; /* Centers the form card */
+    padding: 30px;
+}
+
+.form-card h2 {
+    font-size: 24px;
+    margin-bottom: 25px;
+    color: #2c3e50;
+    border-bottom: 1px solid #eee; /* Line under the heading */
+    padding-bottom: 15px;
+}
+
+.form-group {
+    margin-bottom: 25px; /* Spacing between each label-input pair */
+    display: flex; /* Makes label and input align side-by-side */
+    align-items: center; /* Vertically centers label and input */
+}
+
+.form-group label {
+    flex: 0 0 150px; /* Fixed width for labels (150px), adjust if needed */
+    margin-right: 20px; /* Space between label and input */
+    font-weight: 600;
+    color: #333;
+    font-size: 15px;
+    text-align: right; /* Aligns label text to the right */
+}
+
+.form-group input[type="text"],
+.form-group input[type="number"],
+.form-group textarea,
+.form-group select {
+    flex: 1; /* Input/textarea/select takes up remaining space */
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    font-size: 15px;
+    box-sizing: border-box; /* Ensures padding/border don't add to element's total width */
+    transition: border-color 0.3s ease;
+}
+
+.form-group textarea {
+    min-height: 100px; /* Minimum height for textarea */
+    resize: vertical; /* Allows vertical resizing */
+}
+
+.form-group input:focus,
+.form-group textarea:focus,
+.form-group select:focus {
+    border-color: #4CAF50; /* Green border on focus */
+    outline: none;
+}
+
+/* File input specific styling */
+.form-group input[type="file"] {
+    flex: 1;
+    display: flex; /* Helps align the file input elements */
+    align-items: center;
+    padding: 0; /* Remove default padding */
+    border: none; /* Remove default border */
+}
+
+.form-actions {
+    margin-top: 30px;
+    display: flex;
+    justify-content: flex-end; /* Align buttons to the right */
+    gap: 15px; /* Space between buttons */
+    padding-right: 10px; /* Optional: adjust if buttons need slight right alignment for visual balance */
+}
+
+/* Buttons for forms */
+.btn-cancel {
+    background-color: #6c757d; /* Gray background */
+    color: #fff;
+    border: none;
+    padding: 10px 25px;
+}
+
+.btn-cancel:hover {
+    background-color: #5a6268;
+}
+
+.btn-submit {
+    background-color: #4CAF50; /* Green background */
+    color: #fff;
+    border: none;
+    padding: 10px 25px;
+}
+
+.btn-submit:hover {
+    background-color: #45a049;
+}
+
+
+/* --- RESPONSIVE DESIGN FOR FORMS --- */
+/* (This section also exists in the fully integrated CSS) */
+@media (max-width: 992px) {
+    .form-group label {
+        flex: 0 0 120px; /* Reduce label width for tablets */
+        margin-right: 15px;
+        font-size: 14px;
+    }
+
+    .form-group input, .form-group textarea, .form-group select {
+        padding: 10px;
+        font-size: 14px;
+    }
+
+    .form-card {
+        padding: 25px;
+        max-width: 90%;
+    }
+
+    .form-card h2 {
+        font-size: 22px;
+    }
+}
+
+@media (max-width: 768px) {
+    .form-group {
+        flex-direction: column; /* Stack label and input vertically on smaller screens */
+        align-items: flex-start; /* Align label to the left */
+        margin-bottom: 20px;
+    }
+
+    .form-group label {
+        text-align: left; /* Label text aligned left when stacked */
+        width: 100%;
+        flex: unset;
+        margin-bottom: 8px;
+        margin-right: 0;
+    }
+
+    .form-group input, .form-group textarea, .form-group select {
+        width: 100%;
+        flex: unset;
+    }
+    
+    .form-group input[type="file"] {
+        padding: 10px; /* Add padding and border back for visibility in stacked layout */
+        border: 1px solid #ddd; 
+        border-radius: 5px;
+    }
+
+    .form-actions {
+        flex-direction: column; /* Stack buttons vertically */
+        align-items: stretch; /* Make buttons full width */
+        gap: 10px;
+        padding-right: 0;
+    }
+
+    .btn-cancel, .btn-submit {
+        width: 100%;
+    }
+
+    .form-card {
+        padding: 20px;
+    }
+
+    .form-card h2 {
+        font-size: 20px;
+        margin-bottom: 15px;
+        padding-bottom: 10px;
+    }
+}
+
+@media (max-width: 480px) {
+    .form-group label {
+        font-size: 14px;
+    }
+    .form-group input, .form-group textarea, .form-group select {
+        font-size: 14px;
+    }
+}

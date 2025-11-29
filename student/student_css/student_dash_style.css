@@ -1,0 +1,421 @@
+/* =================================================================== */
+/* --- STUDENT DASHBOARD STYLES (student_dashboard.css) --- */
+/* =================================================================== */
+
+/* --- Modern Light Blue Theme Variables (Match register.php theme) --- */
+:root {
+    --primary-color: #4A90E2;          /* Modern Light Blue (Main Accent) */
+    --primary-hover: #387ad0;          /* Slightly Darker Blue for hover */
+    --secondary-color: #1A4C8A;        /* Deep Navy Blue (Headers/Sidebar) */
+    --text-color: #333;                /* Main text color */
+    --light-text-color: #666;          /* Secondary text color */
+    --background-color: #f0f6ff;       /* Very light blue page background */
+    --card-background: #ffffff;        /* White card background */
+    --border-color: #d1e3ff;           /* Light blue border */
+    --shadow-light: 0 5px 15px rgba(0, 0, 0, 0.08); /* Soft shadow */
+    --success-color: #2ECC71;          /* Green for success */
+    --warning-color: #F39C12;          /* Yellow for warning */
+}
+
+/* Base Layout */
+body {
+    background-color: var(--background-color);
+    font-family: 'Poppins', sans-serif;
+    color: var(--text-color);
+    margin: 0;
+}
+
+.dashboard-container {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* =================================================================== */
+/* 1. SIDEBAR STYLES */
+/* =================================================================== */
+
+.sidebar {
+    width: 260px;
+    background-color: var(--secondary-color);
+    color: white;
+    padding: 20px 0;
+    box-shadow: 2px 0 5px rgba(0, 0, 0, 0.1);
+    flex-shrink: 0;
+    transition: width 0.3s; /* Smooth width transition for potential future collapse */
+}
+
+.sidebar-header {
+    text-align: center;
+    padding: 10px 0 30px;
+}
+
+.logo {
+    font-size: 1.5em;
+    font-weight: 700;
+    color: var(--primary-color);
+}
+.logo i { margin-right: 8px; }
+
+.sidebar-nav ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.sidebar-nav li a {
+    display: flex;
+    align-items: center;
+    padding: 12px 25px;
+    color: #b0c4de; /* Lighter text for links */
+    text-decoration: none;
+    font-size: 1em;
+    transition: background-color 0.3s, color 0.3s; /* Animation 1: Link Hover */
+}
+
+.sidebar-nav li a i {
+    margin-right: 15px;
+    font-size: 1.1em;
+}
+
+.sidebar-nav li:hover a,
+.sidebar-nav li.active a {
+    background-color: rgba(255, 255, 255, 0.1);
+    color: var(--card-background);
+    border-left: 5px solid var(--primary-color);
+    padding-left: 20px; /* Adjust padding to make up for border width */
+}
+
+.logout-link {
+    margin-top: 30px;
+}
+
+/* =================================================================== */
+/* 2. MAIN CONTENT & HEADER */
+/* =================================================================== */
+
+.main-content {
+    flex-grow: 1;
+    padding: 30px;
+}
+
+.main-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    background-color: var(--card-background);
+    padding: 20px 30px;
+    border-radius: 10px;
+    box-shadow: var(--shadow-light);
+}
+
+.page-title {
+    font-size: 1.8em;
+    font-weight: 700;
+    color: var(--secondary-color);
+}
+
+.user-profile {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.user-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid var(--primary-color);
+}
+
+/* =================================================================== */
+/* 3. OVERVIEW CARDS (Animation Focus) */
+/* =================================================================== */
+
+.overview-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+    margin-bottom: 40px;
+}
+
+.card {
+    background-color: var(--card-background);
+    border-radius: 12px;
+    padding: 25px;
+    box-shadow: var(--shadow-light);
+}
+
+.overview-card {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    border-left: 5px solid var(--primary-color);
+    transition: transform 0.3s ease, box-shadow 0.3s ease; /* Animation 2: Card Lift */
+}
+
+.overview-card:hover {
+    transform: translateY(-5px); /* Lift effect */
+    box-shadow: 0 10px 25px rgba(74, 144, 226, 0.2); /* Enhanced shadow */
+}
+
+.card-icon {
+    font-size: 2.5em;
+    color: var(--primary-color);
+    padding: 10px;
+    background-color: #e6f3ff; /* Very light background for icon */
+    border-radius: 8px;
+}
+
+.card-info h3 {
+    font-size: 1em;
+    color: var(--light-text-color);
+    margin: 0;
+    font-weight: 500;
+}
+
+.card-value {
+    font-size: 2em;
+    font-weight: 800;
+    color: var(--secondary-color);
+    margin: 0;
+    line-height: 1.2;
+}
+
+
+/* =================================================================== */
+/* 4. DASHBOARD SECTIONS (Recent Courses & Deadlines) */
+/* =================================================================== */
+
+.dashboard-sections {
+    display: grid;
+    grid-template-columns: 2fr 1fr; /* Courses wider than deadlines */
+    gap: 30px;
+}
+
+.recent-courses {
+    padding: 30px;
+}
+
+.recent-courses h2, .upcoming-deadlines h2 {
+    color: var(--secondary-color);
+    font-size: 1.5em;
+    margin-bottom: 25px;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 10px;
+    font-weight: 600;
+}
+.recent-courses h2 i, .upcoming-deadlines h2 i { color: var(--primary-color); margin-right: 10px; }
+
+
+/* Course List Styling */
+.course-item {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+    padding: 15px 0;
+    border-bottom: 1px solid #f0f0f0;
+    transition: background-color 0.2s; /* Animation 3: List Hover */
+}
+
+.course-item:hover {
+    background-color: #f9fcff;
+}
+
+.course-thumbnail {
+    width: 80px;
+    height: 80px;
+    border-radius: 8px;
+    object-fit: cover;
+    flex-shrink: 0;
+}
+
+.course-details {
+    flex-grow: 1;
+}
+
+.course-details h4 {
+    margin: 0 0 5px 0;
+    font-weight: 600;
+    color: var(--text-color);
+}
+
+.instructor-name {
+    font-size: 0.9em;
+    color: var(--light-text-color);
+    margin-bottom: 10px;
+}
+
+/* Progress Bar (Animation Focus) */
+.progress-bar-container {
+    background-color: #e9ecef;
+    border-radius: 50px;
+    height: 8px;
+    margin-bottom: 10px;
+    overflow: hidden;
+    position: relative;
+}
+
+.progress-bar {
+    height: 100%;
+    background-color: var(--primary-color);
+    border-radius: 50px;
+    transition: width 1s ease-out; /* Animation 4: Smooth Progress Fill */
+    /* Use JavaScript or PHP logic to set the initial width */
+}
+
+.progress-text {
+    position: absolute;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 0.8em;
+    font-weight: 500;
+    color: var(--light-text-color);
+    margin-right: 5px;
+}
+
+.btn-continue {
+    background-color: var(--primary-color);
+    color: white;
+    padding: 8px 15px;
+    border-radius: 6px;
+    font-size: 0.9em;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    transition: background-color 0.3s;
+}
+
+.btn-continue:hover {
+    background-color: var(--primary-hover);
+}
+
+
+/* Deadline List Styling */
+.upcoming-deadlines {
+    padding: 30px;
+}
+
+.deadline-list {
+    list-style: none;
+    padding: 0;
+}
+
+.deadline-list li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 0;
+    border-bottom: 1px dashed #e0e0e0;
+}
+
+.deadline-list li:last-child {
+    border-bottom: none;
+}
+
+.deadline-info {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.deadline-icon {
+    font-size: 1.5em;
+    color: var(--warning-color); /* Use a distinct color for deadlines */
+}
+
+.deadline-info h4 {
+    margin: 0;
+    font-weight: 600;
+}
+
+.deadline-info p {
+    margin: 0;
+    font-size: 0.9em;
+    color: var(--light-text-color);
+}
+
+.deadline-date {
+    font-weight: 500;
+    color: var(--primary-color);
+    font-size: 0.9em;
+}
+
+.deadline-date i {
+    margin-right: 5px;
+}
+
+/* General Link Style */
+.view-all-link {
+    display: block;
+    text-align: right;
+    margin-top: 20px;
+    font-weight: 500;
+    color: var(--primary-color);
+    transition: color 0.2s;
+}
+
+.view-all-link:hover {
+    color: var(--secondary-color);
+}
+
+/* =================================================================== */
+/* 5. RESPONSIVE DESIGN */
+/* =================================================================== */
+
+@media (max-width: 1200px) {
+    .dashboard-sections {
+        grid-template-columns: 1fr; /* Stack sections vertically */
+    }
+}
+
+@media (max-width: 768px) {
+    .dashboard-container {
+        flex-direction: column; /* Sidebar on top for smaller screens */
+    }
+    
+    .sidebar {
+        width: 100%;
+        padding: 10px 0;
+    }
+    
+    .sidebar-nav ul {
+        display: flex;
+        overflow-x: auto;
+        justify-content: space-around;
+    }
+
+    .sidebar-nav li {
+        flex-shrink: 0;
+    }
+
+    .sidebar-header {
+        display: none; /* Hide header to save space */
+    }
+
+    .main-content {
+        padding: 20px;
+    }
+
+    .main-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+    
+    .overview-cards {
+        gap: 20px;
+    }
+}
+
+@media (max-width: 480px) {
+    .course-item {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    .course-details {
+        width: 100%;
+    }
+}

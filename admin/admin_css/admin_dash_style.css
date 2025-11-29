@@ -1,0 +1,480 @@
+/* General Styles and Variables */
+:root {
+    --primary-color: #4CAF50; /* Green (Main accent) */
+    --secondary-color: #2c3e50; /* Dark Sidebar Background */
+    --accent-color: #FFC107; /* Amber for warnings */
+    --text-color: #333; 
+    --light-text-color: #666; 
+    --background-color: #f4f7f6; /* Light gray background */
+    --card-background: #ffffff; /* White card background */
+    --border-color: #e0e0e0; 
+    --shadow-light: 0 4px 8px rgba(0, 0, 0, 0.05);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: var(--background-color);
+    color: var(--text-color);
+    line-height: 1.6;
+}
+
+a {
+    text-decoration: none;
+    color: var(--primary-color);
+    transition: color 0.3s;
+}
+
+ul {
+    list-style: none;
+}
+
+.card {
+    background-color: var(--card-background);
+    padding: 25px;
+    border-radius: 8px;
+    box-shadow: var(--shadow-light);
+}
+
+.card h2 {
+    font-size: 1.4em;
+    font-weight: 600;
+    margin-bottom: 20px;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.text-success { color: #28a745; font-weight: 600; }
+.text-danger { color: #dc3545; }
+
+/* ------------------------------------------------------------------- */
+/* --- 1. Dashboard Layout & Sidebar Styles --- */
+/* ------------------------------------------------------------------- */
+
+.dashboard-container {
+    display: flex;
+    min-height: 100vh;
+}
+
+.sidebar {
+    width: 250px;
+    background-color: var(--secondary-color); 
+    color: #ecf0f1; 
+    padding: 20px 0;
+    box-shadow: 2px 0 10px rgba(0, 0, 0, 0.2);
+    position: sticky;
+    top: 0;
+    height: 100vh;
+}
+
+.sidebar-header {
+    text-align: center;
+    margin-bottom: 30px;
+    padding: 0 20px;
+}
+
+.sidebar-header .logo {
+    font-size: 1.6em;
+    font-weight: 700;
+    color: var(--primary-color);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.sidebar-header .logo i {
+    margin-right: 10px;
+    font-size: 1.2em;
+}
+
+.sidebar-nav ul li a {
+    display: block;
+    padding: 12px 20px;
+    color: #ecf0f1;
+    font-size: 1em;
+    transition: background-color 0.3s ease, color 0.3s ease;
+    border-left: 5px solid transparent;
+    display: flex;
+    align-items: center;
+}
+
+.sidebar-nav ul li a i {
+    margin-right: 15px;
+    font-size: 1.1em;
+}
+
+.sidebar-nav ul li a:hover,
+.sidebar-nav ul li.active a {
+    background-color: #34495e; 
+    color: var(--primary-color);
+    border-left-color: var(--primary-color);
+}
+
+.sidebar-nav .logout-link {
+    color: #e74c3c; /* Red for logout */
+    margin-top: 30px;
+    border-top: 1px solid #34495e;
+    padding-top: 15px;
+}
+.sidebar-nav .logout-link:hover {
+    color: #c0392b;
+    border-left-color: #c0392b;
+}
+
+/* ------------------------------------------------------------------- */
+/* --- 2. Main Content & Header Styles --- */
+/* ------------------------------------------------------------------- */
+
+.main-content {
+    flex-grow: 1;
+    padding: 30px;
+}
+
+.main-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: var(--card-background);
+    padding: 20px 30px;
+    border-radius: 8px;
+    box-shadow: var(--shadow-light);
+    margin-bottom: 30px;
+}
+
+.page-title {
+    font-size: 2em;
+    color: var(--text-color);
+    font-weight: 700;
+}
+
+.user-profile {
+    display: flex;
+    align-items: center;
+    font-weight: 500;
+    color: var(--light-text-color);
+}
+
+.user-profile .user-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    margin-left: 10px;
+    border: 3px solid var(--primary-color);
+    object-fit: cover;
+}
+
+/* ------------------------------------------------------------------- */
+/* --- 3. Summary Cards (Stats) --- */
+/* ------------------------------------------------------------------- */
+
+.summary-cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 30px;
+    margin-bottom: 30px;
+}
+
+.stat-card {
+    background-color: var(--card-background);
+    border-radius: 8px;
+    padding: 25px;
+    display: flex;
+    align-items: center;
+    box-shadow: var(--shadow-light);
+    transition: transform 0.3s ease;
+    border-left: 6px solid var(--primary-color);
+}
+
+.stat-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+}
+
+.card-icon {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background-color: rgba(76, 175, 80, 0.1); /* Light green background */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1.5em;
+    color: var(--primary-color);
+    margin-right: 15px;
+}
+
+.card-details .card-label {
+    font-size: 0.9em;
+    color: var(--light-text-color);
+    font-weight: 500;
+}
+
+.card-details .card-value {
+    font-size: 1.8em;
+    font-weight: 700;
+    color: var(--text-color);
+    line-height: 1.2;
+}
+
+/* Color variations for cards */
+.stat-card.total-users { border-left-color: #2196F3; } /* Blue */
+.stat-card.total-users .card-icon { color: #2196F3; background-color: rgba(33, 150, 243, 0.1); }
+
+.stat-card.total-earnings { border-left-color: #FF9800; } /* Orange */
+.stat-card.total-earnings .card-icon { color: #FF9800; background-color: rgba(255, 152, 0, 0.1); }
+
+.stat-card.pending-reviews { border-left-color: #f44336; } /* Red */
+.stat-card.pending-reviews .card-icon { color: #f44336; background-color: rgba(244, 67, 54, 0.1); }
+
+/* ------------------------------------------------------------------- */
+/* --- 4. Quick Actions & Data Grid --- */
+/* ------------------------------------------------------------------- */
+
+.data-and-actions-grid {
+    display: grid;
+    grid-template-columns: 1fr 2fr; /* 1/3 for actions, 2/3 for table */
+    gap: 30px;
+    margin-bottom: 30px;
+}
+
+.quick-actions-card {
+    display: flex;
+    flex-direction: column;
+}
+
+.action-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.btn {
+    display: block;
+    width: 100%;
+    padding: 12px;
+    border-radius: 6px;
+    font-size: 1em;
+    font-weight: 600;
+    text-align: center;
+    transition: background-color 0.3s, transform 0.1s;
+    border: none;
+    cursor: pointer;
+}
+
+.btn-add-course {
+    background-color: var(--primary-color);
+    color: white;
+}
+.btn-add-course:hover { background-color: #388E3C; transform: translateY(-1px); }
+
+.btn-add-instructor, .btn-add-user, .btn-reports {
+    background-color: #f0f0f0;
+    color: var(--text-color);
+    border: 1px solid var(--border-color);
+}
+.btn-add-instructor:hover, .btn-add-user:hover, .btn-reports:hover {
+    background-color: var(--border-color);
+    border-color: var(--primary-color);
+}
+.btn i { margin-right: 8px; }
+
+/* ------------------------------------------------------------------- */
+/* --- 5. Data Tables (Management) --- */
+/* ------------------------------------------------------------------- */
+
+.table-responsive {
+    overflow-x: auto;
+}
+
+.data-table-card table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+}
+
+.data-table-card th, .data-table-card td {
+    padding: 15px;
+    text-align: left;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.data-table-card thead th {
+    background-color: var(--background-color);
+    font-weight: 600;
+    color: var(--light-text-color);
+    text-transform: uppercase;
+    font-size: 0.85em;
+}
+
+.data-table-card tbody tr:hover {
+    background-color: #fcfcfc;
+}
+
+/* Status Badges */
+.status-approved, .status-pending, .status-rejected {
+    display: inline-block;
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 0.8em;
+    font-weight: 600;
+}
+.status-approved { background-color: #e8f5e9; color: #4CAF50; }
+.status-pending { background-color: #fff3e0; color: #FF9800; }
+.status-rejected { background-color: #ffebee; color: #f44336; }
+
+/* Action Buttons within Tables (Management) */
+.action-buttons-cell {
+    white-space: nowrap; /* Keep buttons on one line */
+}
+
+.btn-action {
+    background: none;
+    border: 1px solid var(--border-color);
+    padding: 8px 12px;
+    border-radius: 6px;
+    font-size: 0.9em;
+    cursor: pointer;
+    margin-right: 5px;
+    transition: background-color 0.3s, color 0.3s;
+    font-weight: 500;
+}
+.btn-action i {
+    margin-right: 5px;
+}
+
+/* Specific button styling */
+.btn-action.details { background-color: #E3F2FD; color: #2196F3; border-color: #BBDEFB;}
+.btn-action.details:hover { background-color: #BBDEFB; }
+
+.btn-action.edit { background-color: #FFFDE7; color: #FFC107; border-color: #FFECB3; }
+.btn-action.edit:hover { background-color: #FFECB3; }
+
+.btn-action.remove { background-color: #FFEBEE; color: #f44336; border-color: #FFCDD2; }
+.btn-action.remove:hover { background-color: #FFCDD2; }
+
+/* View All Link */
+.view-all-link {
+    font-size: 0.8em;
+    font-weight: 500;
+    color: var(--primary-color);
+}
+
+/* ------------------------------------------------------------------- */
+/* --- 6. Responsiveness --- */
+/* ------------------------------------------------------------------- */
+
+@media (max-width: 1200px) {
+    .data-and-actions-grid {
+        grid-template-columns: 1fr; /* Stack actions and data on medium screens */
+    }
+    .quick-actions-card {
+        order: -1; /* Move quick actions to the top */
+    }
+    .quick-actions-card .action-buttons {
+        flex-direction: row;
+        flex-wrap: wrap;
+    }
+    .quick-actions-card .btn {
+        width: calc(50% - 7.5px); /* Two buttons per row */
+    }
+}
+
+@media (max-width: 768px) {
+    .dashboard-container {
+        flex-direction: column;
+    }
+    .sidebar {
+        width: 100%;
+        height: auto;
+        position: relative;
+    }
+    .sidebar-nav ul {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 5px;
+    }
+    .sidebar-nav ul li a {
+        border-left: none;
+        border-bottom: 3px solid transparent;
+        justify-content: center;
+        padding: 10px 15px;
+    }
+    .sidebar-nav ul li a i {
+        margin-right: 5px;
+    }
+    .sidebar-nav ul li.active a {
+        border-bottom-color: var(--primary-color);
+    }
+    .sidebar-nav .logout-link {
+        border-top: none;
+        padding-top: 10px;
+    }
+
+    .main-header {
+        flex-direction: column;
+        text-align: center;
+    }
+    .page-title { margin-bottom: 10px; }
+
+    .summary-cards-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .quick-actions-card .action-buttons {
+        flex-direction: column;
+    }
+    .quick-actions-card .btn {
+        width: 100%;
+    }
+
+    /* Responsive Table Styles (Cards on Mobile) */
+    .data-table-card table, 
+    .data-table-card thead, 
+    .data-table-card tbody, 
+    .data-table-card th, 
+    .data-table-card td, 
+    .data-table-card tr {
+        display: block;
+    }
+
+    .data-table-card thead {
+        display: none; 
+    }
+
+    .data-table-card tr {
+        margin-bottom: 15px;
+        border: 1px solid var(--border-color);
+        border-radius: 6px;
+    }
+
+    .data-table-card td {
+        text-align: right;
+        padding-left: 50%;
+        position: relative;
+        border-bottom: 1px dotted var(--border-color);
+    }
+    .data-table-card td:last-child {
+        border-bottom: 0;
+        text-align: center;
+        padding-left: 10px;
+    }
+
+    .data-table-card td:before {
+        content: attr(data-label);
+        position: absolute;
+        left: 10px;
+        width: calc(50% - 20px);
+        font-weight: 600;
+        color: var(--text-color);
+        text-align: left;
+    }
+}

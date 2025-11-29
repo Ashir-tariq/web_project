@@ -1,0 +1,380 @@
+/* General Styles and Variables */
+:root {
+    --primary-color: #4CAF50; /* Green (Main accent) */
+    --secondary-color: #2196F3; /* Blue (Secondary accent/icons) */
+    --accent-color: #FFC107; /* Amber (Warnings/icons) */
+    --text-color: #333; /* Dark text */
+    --light-text-color: #666; /* Gray text */
+    --background-color: #f4f7f6; /* Light gray background */
+    --card-background: #ffffff; /* White card background */
+    --border-color: #e0e0e0; /* Light border */
+    --shadow-light: 0 4px 8px rgba(0, 0, 0, 0.05);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: var(--background-color);
+    color: var(--text-color);
+    line-height: 1.6;
+}
+
+a {
+    text-decoration: none;
+    color: var(--primary-color);
+}
+
+ul {
+    list-style: none;
+}
+
+/* ------------------------------------------------------------------- */
+/* --- 1. Dashboard Layout & Sidebar Styles --- */
+/* ------------------------------------------------------------------- */
+
+.dashboard-container {
+    display: flex;
+    min-height: 100vh;
+}
+
+.sidebar {
+    width: 250px;
+    background-color: #2c3e50; /* Darker background */
+    color: #ecf0f1; /* Light text */
+    padding: 20px 0;
+    box-shadow: 2px 0 5px rgba(0, 0, 0, 0.1);
+}
+
+.sidebar-header {
+    text-align: center;
+    margin-bottom: 30px;
+    padding: 0 20px;
+}
+
+.sidebar-header .logo {
+    font-size: 1.8em;
+    font-weight: 600;
+    color: #ecf0f1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.sidebar-header .logo i {
+    margin-right: 10px;
+    color: var(--primary-color);
+}
+
+.sidebar-nav ul li {
+    margin-bottom: 10px;
+}
+
+.sidebar-nav ul li a {
+    display: block;
+    padding: 12px 20px;
+    color: #ecf0f1;
+    font-size: 1.05em;
+    transition: background-color 0.3s ease, color 0.3s ease;
+    border-left: 5px solid transparent;
+    display: flex;
+    align-items: center;
+}
+
+.sidebar-nav ul li a i {
+    margin-right: 15px;
+    font-size: 1.2em;
+}
+
+.sidebar-nav ul li a:hover,
+.sidebar-nav ul li.active a {
+    background-color: #34495e; /* Slightly lighter dark */
+    color: var(--primary-color);
+    border-left-color: var(--primary-color);
+}
+
+/* ------------------------------------------------------------------- */
+/* --- 2. Main Content & Header Styles --- */
+/* ------------------------------------------------------------------- */
+
+.main-content {
+    flex-grow: 1;
+    padding: 30px;
+}
+
+.main-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: var(--card-background);
+    padding: 20px 30px;
+    border-radius: 8px;
+    box-shadow: var(--shadow-light);
+    margin-bottom: 30px;
+}
+
+.page-title {
+    font-size: 2em;
+    color: var(--text-color);
+    font-weight: 600;
+}
+
+.user-profile {
+    display: flex;
+    align-items: center;
+    font-weight: 500;
+}
+
+.user-profile .user-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    margin-right: 10px;
+    border: 2px solid var(--primary-color);
+}
+
+.form-section {
+    background-color: var(--card-background);
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: var(--shadow-light);
+    margin-bottom: 30px;
+}
+
+.form-section h2 {
+    font-size: 1.6em;
+    color: var(--text-color);
+    margin-bottom: 25px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid var(--border-color);
+}
+
+/* ------------------------------------------------------------------- */
+/* --- 3. Income Summary Cards Styles --- */
+/* ------------------------------------------------------------------- */
+
+.income-summary {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+    margin-bottom: 30px;
+}
+
+.summary-card {
+    background-color: var(--card-background);
+    border-radius: 8px;
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    box-shadow: var(--shadow-light);
+    border-left: 5px solid var(--primary-color);
+}
+
+.summary-card .icon-circle {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background-color: var(--primary-color);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1.5em;
+    color: white;
+    margin-right: 15px;
+}
+
+.summary-card.total-earnings .icon-circle {
+    background-color: var(--primary-color);
+}
+.summary-card.current-balance .icon-circle {
+    background-color: var(--secondary-color);
+}
+.summary-card.last-month .icon-circle {
+    background-color: #FF9800; /* Orange */
+}
+
+.summary-card .details {
+    display: flex;
+    flex-direction: column;
+}
+
+.summary-card .label {
+    font-size: 0.9em;
+    color: var(--light-text-color);
+    font-weight: 500;
+}
+
+.summary-card .value {
+    font-size: 1.6em;
+    font-weight: 700;
+    color: var(--text-color);
+    line-height: 1.2;
+}
+
+.withdraw-link {
+    font-size: 0.85em;
+    font-weight: 500;
+    margin-top: 5px;
+    color: var(--secondary-color);
+}
+
+.withdraw-link i {
+    margin-left: 5px;
+    transition: transform 0.3s ease;
+}
+
+.withdraw-link:hover i {
+    transform: translateX(3px);
+}
+
+/* ------------------------------------------------------------------- */
+/* --- 4. Chart and Table Styles --- */
+/* ------------------------------------------------------------------- */
+
+.chart-area {
+    min-height: 300px; /* Gives the chart placeholder some height */
+}
+
+/* Table styling */
+.table-responsive {
+    overflow-x: auto;
+}
+
+.payment-history table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+}
+
+.payment-history th, .payment-history td {
+    padding: 15px;
+    text-align: left;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.payment-history thead th {
+    background-color: var(--background-color);
+    font-weight: 600;
+    color: var(--text-color);
+    text-transform: uppercase;
+    font-size: 0.9em;
+}
+
+.payment-history tbody tr:hover {
+    background-color: #f9f9f9;
+}
+
+.payment-history td[data-label="Amount"] {
+    font-weight: 600;
+    color: #008000; /* Darker green for money */
+}
+
+/* Status Badges */
+.status-paid {
+    display: inline-block;
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 0.8em;
+    font-weight: 600;
+    color: var(--primary-color);
+    background-color: #e8f5e9;
+    border: 1px solid var(--primary-color);
+}
+
+
+/* ------------------------------------------------------------------- */
+/* --- 5. Responsiveness --- */
+/* ------------------------------------------------------------------- */
+
+@media (max-width: 992px) {
+    .sidebar {
+        width: 200px;
+    }
+    .main-content {
+        padding: 20px;
+    }
+    .page-title {
+        font-size: 1.8em;
+    }
+}
+
+@media (max-width: 768px) {
+    .dashboard-container {
+        flex-direction: column;
+    }
+    .sidebar {
+        width: 100%;
+        height: auto;
+        padding: 15px 0;
+    }
+    .sidebar-nav ul {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 5px;
+    }
+    .sidebar-nav ul li a {
+        border-left: none;
+        border-bottom: 3px solid transparent;
+        justify-content: center;
+    }
+    .sidebar-nav ul li.active a {
+        border-bottom-color: var(--primary-color);
+    }
+    .main-header {
+        flex-direction: column;
+        text-align: center;
+    }
+    .page-title {
+        margin-bottom: 15px;
+        font-size: 1.6em;
+    }
+
+    .income-summary {
+        gap: 20px;
+    }
+
+    /* Mobile table styles */
+    .payment-history table, 
+    .payment-history thead, 
+    .payment-history tbody, 
+    .payment-history th, 
+    .payment-history td, 
+    .payment-history tr {
+        display: block;
+    }
+
+    .payment-history thead {
+        display: none; /* Hide table headers (but not the section header) */
+    }
+
+    .payment-history tr {
+        margin-bottom: 15px;
+        border: 1px solid var(--border-color);
+        border-radius: 6px;
+        box-shadow: var(--shadow-light);
+    }
+
+    .payment-history td {
+        text-align: right;
+        padding-left: 50%;
+        position: relative;
+        border: none;
+    }
+
+    .payment-history td:before {
+        content: attr(data-label);
+        position: absolute;
+        left: 10px;
+        width: calc(50% - 20px);
+        padding-right: 10px;
+        white-space: nowrap;
+        font-weight: 600;
+        color: var(--text-color);
+        text-align: left;
+    }
+}

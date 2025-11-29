@@ -1,0 +1,193 @@
+/* =================================================================== */
+/* --- AUTHENTICATION STYLES (auth_style.css) - MODERN LIGHT BLUE THEME --- */
+/* Used for Login and Registration pages (centered form)               */
+/* =================================================================== */
+
+/* --- NEW LIGHT BLUE COLOR VARIABLES --- */
+:root {
+    --primary-color: #4A90E2;      /* Modern Light Blue (Main accent) */
+    --secondary-color: #1A4C8A;    /* Deep Navy Blue (Headers/Darker Contrast) */
+    --text-color: #333; 
+    --light-text-color: #666; 
+    --background-color: #f0f6ff;   /* Very light blue page background */
+    --card-background: #ffffff;    /* White card background */
+    --border-color: #d1e3ff;       /* Light blue border */
+    --shadow-light: 0 8px 15px rgba(0, 0, 0, 0.08); /* Softer, deeper shadow */
+    --error-color: #f44336;        /* Standard red */
+    --success-color: #4A90E2;      /* Use Primary color for success alerts */
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: var(--background-color);
+    color: var(--text-color);
+    line-height: 1.6;
+}
+
+a {
+    text-decoration: none;
+    color: var(--primary-color);
+    transition: color 0.3s;
+    font-weight: 500;
+}
+a:hover {
+    color: var(--secondary-color);
+}
+
+/* Centering the Authentication Container */
+.auth-body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.auth-container {
+    max-width: 450px;
+    width: 100%;
+}
+
+/* Card Styling - Modern look */
+.card {
+    background-color: var(--card-background);
+    padding: 35px;
+    border-radius: 12px; /* Slightly more rounded */
+    box-shadow: var(--shadow-light);
+    border: 1px solid var(--border-color);
+}
+
+.auth-card h1 {
+    font-size: 2em;
+    font-weight: 700;
+    color: var(--secondary-color);
+    text-align: center;
+    margin-bottom: 5px;
+}
+
+.auth-card p {
+    text-align: center;
+    margin-bottom: 30px;
+    color: var(--light-text-color);
+}
+
+
+/* Form Styling */
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 6px;
+    color: var(--text-color);
+    font-size: 0.95em;
+}
+
+.form-group input[type="text"],
+.form-group input[type="email"],
+.form-group input[type="password"] {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--border-color);
+    border-radius: 8px; /* Slightly more rounded inputs */
+    font-size: 1em;
+    transition: border-color 0.3s, box-shadow 0.3s;
+    background-color: #fff;
+}
+
+.form-group input:focus {
+    border-color: var(--primary-color);
+    outline: none;
+    /* Soft glow effect */
+    box-shadow: 0 0 0 3px rgba(74, 144, 226, 0.2); 
+}
+
+/* Error/Help Block */
+.help-block {
+    color: var(--error-color);
+    font-size: 0.85em;
+    display: block;
+    margin-top: 5px;
+}
+.has-error input {
+    border-color: var(--error-color) !important;
+}
+
+/* Submit Button */
+.btn-primary {
+    background-color: var(--primary-color);
+    color: white;
+    padding: 14px 20px;
+    border: none;
+    border-radius: 8px;
+    font-size: 1.1em;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.3s, box-shadow 0.3s;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 20px;
+    letter-spacing: 0.5px;
+}
+
+.btn-primary:hover {
+    background-color: #387ad0; /* Slightly darker blue on hover */
+    box-shadow: 0 4px 10px rgba(74, 144, 226, 0.4);
+}
+.btn-primary i { margin-right: 8px; }
+
+/* Alert Messages */
+.alert {
+    padding: 15px 20px;
+    margin-bottom: 20px;
+    border-radius: 8px;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    border: 1px solid;
+}
+.alert i {
+    margin-right: 10px;
+}
+.alert-success {
+    background-color: #e6f3ff; /* Very light blue background */
+    color: var(--primary-color); 
+    border-color: var(--primary-color);
+}
+.alert-danger {
+    background-color: #fce4e4; 
+    color: var(--error-color); 
+    border-color: var(--error-color);
+}
+
+/* Link at the bottom */
+.login-link {
+    text-align: center;
+    margin-top: 25px;
+    font-size: 0.95em;
+    border-top: 1px solid #f0f0f0; /* Use a very light divider */
+    padding-top: 15px;
+}
+
+/* Responsive adjustment for small screens */
+@media (max-width: 480px) {
+    .auth-card {
+        padding: 25px;
+    }
+    .auth-card h1 {
+        font-size: 1.6em;
+    }
+    .btn-primary {
+        font-size: 1em;
+    }
+}
